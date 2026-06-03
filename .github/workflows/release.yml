@@ -1,0 +1,47 @@
+name: Release
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    name: Build APK & Create Release
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: odyssey_app
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24'
+          channel: stable
+          cache: true
+
+      - name: Create keystore for signing
+        run: |
+          keytool -genkey -v -keystore release.jks \
+            -alias release -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass ${{ secrets.KEYSTORE_PASSWORD }} \
+            -keypass ${{ secrets.KEYSTORE_PASSWORD }} \
+            -dname "CN=Ai Surf, OU=Engineering, O=AiSurf, L=City, ST=State, C=US"
+
+      - name: Setup signing config
+        run: |
+          echo "storeFile=release.jks" > android/key.properties
+          echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" >> android/key.properties
+          echo "keyPassword=${{ secrets.KEYSTORE_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=release" >> android/key.properties
+
+      - run: flutter pub get
+      - run: flutter build apk --release
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Ai Surf ${{ github.ref_name }}
+          body_path: CHANGELOG.md
+          files: odyssey_app/build/app/outputs/flutter-apk/*.apk
+          generate_release_notes: true

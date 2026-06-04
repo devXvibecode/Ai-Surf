@@ -46,7 +46,7 @@ class NvidiaNimProvider implements AiProvider {
       'https://integrate.api.nvidia.com/v1/chat/completions',
       options: Options(
         headers: _headers,
-        responseDecoder: (data, _, __) => data,
+        responseDecoder: (data, _, __) => String.fromCharCodes(data),
       ),
       data: {
         'model': model,

@@ -45,7 +45,7 @@ class OpenAiProvider implements AiProvider {
       'https://api.openai.com/v1/chat/completions',
       options: Options(
         headers: _headers,
-        responseDecoder: (data, _, __) => data,
+        responseDecoder: (data, _, __) => String.fromCharCodes(data),
       ),
       data: {
         'model': model,

@@ -24,8 +24,10 @@ class ChatState {
       isLoading: isLoading ?? this.isLoading,
       error: error,
     );
-  }
 }
+
+final chatProvider =
+    NotifierProvider<ChatNotifier, ChatState>(ChatNotifier.new);
 
 class ChatNotifier extends Notifier<ChatState> {
   StreamSubscription<String>? _streamSub;
@@ -33,6 +35,7 @@ class ChatNotifier extends Notifier<ChatState> {
   @override
   ChatState build() {
     final repo = ref.read(chatRepositoryProvider);
+    ref.onDispose(() => _streamSub?.cancel());
     final conv = repo.createConversation();
     return ChatState(conversation: conv);
   }
@@ -133,12 +136,4 @@ class ChatNotifier extends Notifier<ChatState> {
     repo.saveConversations(conversations);
   }
 
-  @override
-  void dispose() {
-    _streamSub?.cancel();
-    super.dispose();
-  }
 }
-
-final chatProvider =
-    NotifierProvider<ChatNotifier, ChatState>(ChatNotifier.new);

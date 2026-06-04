@@ -5,7 +5,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:odyssey_app/app/app.dart';
 import 'package:odyssey_app/core/settings/settings_provider.dart';
 
-class _MockSettingsNotifier extends Notifier<AppSettings> {
+class _MockSettingsNotifier extends SettingsNotifier {
   @override
   AppSettings build() => const AppSettings();
 }

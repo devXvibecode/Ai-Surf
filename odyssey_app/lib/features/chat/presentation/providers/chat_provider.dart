@@ -24,10 +24,8 @@ class ChatState {
       isLoading: isLoading ?? this.isLoading,
       error: error,
     );
+  }
 }
-
-final chatProvider =
-    NotifierProvider<ChatNotifier, ChatState>(ChatNotifier.new);
 
 class ChatNotifier extends Notifier<ChatState> {
   StreamSubscription<String>? _streamSub;
@@ -54,7 +52,6 @@ class ChatNotifier extends Notifier<ChatState> {
     if (content.trim().isEmpty) return;
     final repo = ref.read(chatRepositoryProvider);
 
-    // Add user message
     final userMsg = await repo.sendMessage(
       conversation: state.conversation,
       content: content.trim(),
@@ -67,7 +64,6 @@ class ChatNotifier extends Notifier<ChatState> {
 
     state = ChatState(conversation: updatedConv, isLoading: true);
 
-    // Update title from first message
     if (updatedConv.messages.length == 1) {
       final title = content.trim().length > 60
           ? '${content.trim().substring(0, 60)}...'
@@ -77,7 +73,6 @@ class ChatNotifier extends Notifier<ChatState> {
       );
     }
 
-    // Stream AI response
     final buffer = StringBuffer();
     final assistantId = DateTime.now().millisecondsSinceEpoch.toString();
 
@@ -135,5 +130,7 @@ class ChatNotifier extends Notifier<ChatState> {
     }
     repo.saveConversations(conversations);
   }
-
 }
+
+final chatProvider =
+    NotifierProvider<ChatNotifier, ChatState>(ChatNotifier.new);

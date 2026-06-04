@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../../core/ai/models/chat_model.dart';
 import '../../../../core/storage/hive_store.dart';
+import '../../../chat/data/chat_repository.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});

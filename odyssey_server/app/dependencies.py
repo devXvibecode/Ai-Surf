@@ -1,5 +1,6 @@
 from fastapi import Request
-from .config import settings
+
+from .config import Settings
 
 
 def get_settings(request: Request) -> Settings:

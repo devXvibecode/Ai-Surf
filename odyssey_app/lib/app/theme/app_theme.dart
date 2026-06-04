@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  static const _primarySeed = Color(0xFF6366F1); // Indigo
+  static const _primarySeed = Color(0xFF6366F1);
 
   static ThemeData light = ThemeData(
     useMaterial3: true,
@@ -10,7 +9,6 @@ class AppTheme {
       seedColor: _primarySeed,
       brightness: Brightness.light,
     ),
-    textTheme: GoogleFonts.interTextTheme(),
     scaffoldBackgroundColor: const Color(0xFFF8F9FA),
     appBarTheme: const AppBarTheme(
       centerTitle: false,
@@ -49,7 +47,7 @@ class AppTheme {
       seedColor: _primarySeed,
       brightness: Brightness.dark,
     ),
-    textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
+    textTheme: ThemeData.dark().textTheme,
     scaffoldBackgroundColor: const Color(0xFF0F0F13),
     appBarTheme: const AppBarTheme(
       centerTitle: false,

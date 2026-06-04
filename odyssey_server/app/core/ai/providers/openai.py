@@ -1,6 +1,7 @@
-from typing import AsyncIterator
-import httpx
 import json
+from typing import AsyncIterator
+
+import httpx
 
 from ..provider import AiProvider
 

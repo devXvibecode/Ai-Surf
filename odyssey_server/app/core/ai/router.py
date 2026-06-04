@@ -1,9 +1,9 @@
 from typing import AsyncIterator
+
 from ...config import settings
 from .provider import AiProvider
-from .providers.openai import OpenAiProvider
 from .providers.nvidia import NvidiaNimProvider
-
+from .providers.openai import OpenAiProvider
 
 _provider_instance: AiProvider | None = None
 

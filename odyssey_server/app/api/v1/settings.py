@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
+
 from ...config import settings as app_settings
 
 router = APIRouter()

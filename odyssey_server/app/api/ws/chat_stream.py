@@ -1,5 +1,7 @@
 import json
+
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+
 from ...core.ai.router import complete_stream
 from ...models.chat import ChatStreamRequest
 

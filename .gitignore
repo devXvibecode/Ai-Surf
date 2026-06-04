@@ -16,13 +16,16 @@ odyssey_app/.pub/
 odyssey_app/pubspec.lock
 
 # Python
-odyssey_server/__pycache__/
-odyssey_server/*.pyc
+**/__pycache__/
+**/*.pyc
 odyssey_server/.env
 odyssey_server/*.db
 odyssey_server/venv/
 odyssey_server/.venv/
 *.egg-info/
+
+# Pytest
+.pytest_cache/
 
 # Secrets
 **/*.key

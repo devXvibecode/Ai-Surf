@@ -1,6 +1,7 @@
 from datetime import datetime
-from sqlmodel import SQLModel, Field, Column, JSON, Text
 from typing import Optional
+
+from sqlmodel import JSON, Field, SQLModel, Text
 
 
 class Conversation(SQLModel, table=True):

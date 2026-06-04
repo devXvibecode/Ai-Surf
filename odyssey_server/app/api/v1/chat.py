@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
-from ...models.chat import ChatRequest, ChatResponse
+
 from ...core.ai.router import complete
+from ...models.chat import ChatRequest, ChatResponse
 
 router = APIRouter()
 

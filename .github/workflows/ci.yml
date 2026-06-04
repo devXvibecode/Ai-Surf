@@ -52,6 +52,10 @@ jobs:
           cache: true
 
       - run: flutter pub get
+
+      - name: Generate Android project
+        run: flutter create . --project-name odyssey_app --platforms android
+
       - run: flutter analyze
       - run: flutter test
 

@@ -20,6 +20,11 @@ jobs:
           channel: stable
           cache: true
 
+      - run: flutter pub get
+
+      - name: Generate Android project
+        run: flutter create . --project-name odyssey_app --platforms android
+
       - name: Create keystore for signing
         run: |
           keytool -genkey -v -keystore release.jks \
